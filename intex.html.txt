@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vôlei</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos CSS */
+        
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            background-color: #f8f8f8;
+            color: #333;
+            font-size: 16px;
+        }
+
+        header {
+            background-color: #0b2b40;
+            color: #fff;
+            text-align: center;
+            padding: 6rem 0;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            
+            background-image: url('https://images.unsplash.com/photo-1549488884-a1de9563462b?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 43, 64, 0.85);
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        header p {
+            font-size: 1.8rem;
+            margin: 1rem 0 0;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        .font-controls {
+            text-align: center;
+            padding: 1rem 0;
+            background-color: #eee;
+            border-bottom: 2px solid #ddd;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .font-controls button {
+            background-color: #0b2b40;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .font-controls button:hover {
+            background-color: #174261;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background-color: #fff;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease-in-out;
+        }
+
+        section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #0b2b40;
+            font-size: 2.2rem;
+            border-bottom: 2px solid #0b2b40;
+            padding-bottom: 0.8rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        p.section-intro {
+            text-align: center;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        ul li {
+            background: none;
+            margin-bottom: 0.8rem;
+            padding: 0;
+            border-radius: 0;
+            line-height: 1.8;
+        }
+
+        .content-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .content-wrapper.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .text-content {
+            flex: 1;
+        }
+        
+        .fundamento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .fundamento-grid div {
+            background-color: #fcfcfc;
+            padding: 1.8rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .fundamento-grid div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .fundamento-grid h3 {
+            color: #0b2b40;
+            font-size: 1.4rem;
+            margin-top: 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .fundamento-grid p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            background-color: #222;
+            color: #eee;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .content-wrapper {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .content-wrapper.reverse {
+                flex-direction: column;
+            }
+
+            header h1 {
+                font-size: 3.5rem;
+                letter-spacing: 3px;
+            }
+            
+            header p {
+                font-size: 1.4rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            main {
+                margin: 2rem auto;
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .fundamento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* NOVO: Estilos para o botão de acessibilidade */
+        .accessibility-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #0b2b40;
+            color: #fff;
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .accessibility-button:hover {
+            background-color: #174261;
+            transform: scale(1.05);
+        }
+        
+        /* Efeito de foco quando o sistema de voz está ativo */
+        .acessibilidade-ativa .readable-text:hover {
+            outline: 2px solid #ff5722;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>VÔLEI</h1>
+            <p>Bem-vindo ao universo do esporte das quadras</p>
+        </div>
+    </header>
+
+    <div class="font-controls">
+        <button id="increase-font">A+</button>
+        <button id="decrease-font">A-</button>
+    </div>
+
+    <main>
+        <section class="historia">
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <h2 class="readable-text">História do Vôlei</h2>
+                    <p class="readable-text">O voleibol foi criado em 1895, por William G. Morgan, nos Estados Unidos. A ideia era criar um esporte coletivo com menos contato físico que o basquete. O jogo rapidamente se espalhou pelo mundo e, em 1964, passou a fazer parte dos Jogos Olímpicos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="regras">
+            <div class="content-wrapper reverse">
+                <div class="text-content">
+                    <h2 class="readable-text">Regras Básicas</h2>
+                    <ul>
+                        <li class="readable-text">Cada equipe tem 6 jogadores em quadra.</li>
+                        <li class="readable-text">O objetivo é fazer a bola tocar o chão da quadra adversária.</li>
+                        <li class="readable-text">O jogo é disputado em sets de 25 pontos (vence quem fizer 3 sets primeiro).</li>
+                        <li class="readable-text">Cada time pode dar até 3 toques na bola antes de enviá-la ao outro lado.</li>
+                        <li class="readable-text">Não é permitido segurar ou carregar a bola.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="fundamentos">
+            <h2 class="readable-text">Fundamentos do Vôlei</h2>
+            <p class="section-intro readable-text">Dominar os fundamentos é a chave para o sucesso em quadra.</p>
+            <div class="fundamento-grid">
+                <div>
+                    <h3 class="readable-text">Saque</h3>
+                    <p class="readable-text">Início da jogada, pode ser por baixo ou por cima.</p>
+                </div>
+                <div>
+                    <h3 class="readable-text">Passe</h3>
+                    <p class="readable-text">Recepção da bola, geralmente de manchete.</p>
+                </div>
+                <div>
+                    <h3 class="readable-text">Levantamento</h3>
+                    <p class="readable-text">Preparação para o ataque, feito normalmente pelo levantador.</p>
+                </div>
+                <div>
+                    <h3 class="readable-text">Ataque</h3>
+                    <p class="readable-text">Golpe para tentar marcar o ponto, também chamado de “cortada”.</p>
+                </div>
+                <div>
+                    <h3 class="readable-text">Bloqueio</h3>
+                    <p class="readable-text">Tentativa de impedir o ataque adversário na rede.</p>
+                </div>
+                <div>
+                    <h3 class="readable-text">Defesa</h3>
+                    <p class="readable-text">Ação de evitar que a bola toque no chão após o ataque rival.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="competicoes">
+            <h2 class="readable-text">Competições Importantes</h2>
+            <ul>
+                <li class="readable-text">Jogos Olímpicos</li>
+                <li class="readable-text">Campeonato Mundial de Vôlei</li>
+                <li class="readable-text">Liga das Nações</li>
+                <li class="readable-text">Superliga Brasileira</li>
+            </ul>
+        </section>
+        
+        <section class="brasil">
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <h2 class="readable-text">O Brasil no Vôlei</h2>
+                    <p class="readable-text">O Brasil é uma das maiores potências do voleibol mundial, tanto no masculino quanto no feminino. Já conquistou diversos títulos, incluindo:</p>
+                    <ul>
+                        <li class="readable-text">Ouro Olímpico (masculino: 1992, 2004, 2016 | feminino: 2008, 2012)</li>
+                        <li class="readable-text">Múltiplos títulos Mundiais e Pan-Americanos</li>
+                        <li class="readable-text">Grandes nomes: Giba, Serginho, Fofão, Sheilla, Ana Moser, Wallace, Fernanda Venturini, Bruninho, entre outros.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="curiosidades">
+            <h2 class="readable-text">Curiosidades</h2>
+            <ul>
+                <li class="readable-text">A bola de vôlei pesa entre 260 e 280 gramas.</li>
+                <li class="readable-text">A altura da rede é de 2,43m (masculino) e 2,24m (feminino).</li>
+                <li class="readable-text">Existe também o vôlei de praia e o vôlei sentado (paralímpico).</li>
+                <li class="readable-text">Em média, uma partida de vôlei dura 1h30 a 2h.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p class="readable-text">&copy; 2025 Vôlei. Todos os direitos reservados.</p>
+    </footer>
+
+    <button class="accessibility-button" id="toggle-voice">
+        &#x1F50A; </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Site de vôlei carregado com sucesso!");
+
+            // Funcionalidade de Aumentar/Diminuir Fonte
+            const increaseBtn = document.getElementById('increase-font');
+            const decreaseBtn = document.getElementById('decrease-font');
+            const body = document.body;
+
+            let currentFontSize = parseFloat(window.getComputedStyle(body).fontSize);
+
+            increaseBtn.addEventListener('click', () => {
+                currentFontSize += 2;
+                body.style.fontSize = currentFontSize + 'px';
+            });
+
+            decreaseBtn.addEventListener('click', () => {
+                if (currentFontSize > 12) {
+                    currentFontSize -= 2;
+                    body.style.fontSize = currentFontSize + 'px';
+                }
+            });
+
+            // NOVO: Funcionalidade de Sistema de Voz
+            const toggleVoiceButton = document.getElementById('toggle-voice');
+            const readableElements = document.querySelectorAll('.readable-text');
+            const bodyElement = document.body;
+
+            let isVoiceEnabled = false;
+            let speakingUtterance = null;
+            let lastHoveredElement = null;
+
+            // Função para parar a fala
+            function stopSpeech() {
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel();
+                }
+            }
+
+            // Função para falar o texto
+            function speakText(text) {
+                stopSpeech();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                utterance.onend = () => { speakingUtterance = null; };
+                speechSynthesis.speak(utterance);
+                speakingUtterance = utterance;
+            }
+
+            // Ativa/desativa o sistema de voz
+            toggleVoiceButton.addEventListener('click', () => {
+                isVoiceEnabled = !isVoiceEnabled;
+                bodyElement.classList.toggle('acessibilidade-ativa');
+                stopSpeech();
+
+                if (isVoiceEnabled) {
+                    speakText("Sistema de voz ativado. Passe o mouse sobre o texto para ouvir.");
+                } else {
+                    speakText("Sistema de voz desativado.");
+                }
+            });
+
+            // Adiciona evento de mouseover aos elementos
+            readableElements.forEach(element => {
+                element.addEventListener('mouseover', () => {
+                    if (isVoiceEnabled && element !== lastHoveredElement) {
+                        speakText(element.textContent);
+                        lastHoveredElement = element;
+                    }
+                });
+
+                element.addEventListener('mouseout', () => {
+                    if (isVoiceEnabled) {
+                        stopSpeech();
+                    }
+                });
+
+                element.addEventListener('click', () => {
+                    if (isVoiceEnabled) {
+                        speakText(element.textContent);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
